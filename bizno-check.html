@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구글 시트 사업자등록번호 검증 수식(복사용)과 검증 원리</title><meta name="description" content="거래처 사업자등록번호 10자리가 맞게 적혔는지 구글 시트에서 한 번에 확인하는 수식. 하이픈이 있어도 되고, 검증 숫자 계산 원리와 한계(휴·폐업은 홈택스 조회)까지 정리했습니다.">
+<style>
+body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.7;color:#202124}
+h1{font-size:26px;margin:8px 0} h2{font-size:19px;margin-top:32px} nav{font-size:14px;margin-bottom:16px}
+code{background:#f1f3f4;padding:1px 5px;border-radius:4px} table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #dadce0;padding:6px 8px;text-align:left;vertical-align:top} th{background:#f8f9fa}
+footer{margin-top:48px;font-size:13px;color:#5f6368} a{color:#1a73e8}
+.meta{font-size:13px;color:#5f6368} .note{background:#fef7e0;padding:8px 12px;border-radius:6px;font-size:14px}
+pre{background:#f1f3f4;padding:12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.5} pre code{background:none;padding:0}
+</style></head><body>
+<nav><a href="./">소개</a> · <a href="guide.html">사용법</a> · <a href="support.html">문의</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></nav>
+<h1>구글 시트에서 사업자등록번호가 맞는지 검사하기</h1>
+<p class="meta">2026-12-24 작성 · 수식은 구글 시트에서 직접 확인</p>
+<p><b>요약:</b> 사업자등록번호 10자리의 마지막 숫자는 앞 9자리로 계산하는 '검증 숫자'입니다. 아래 수식을 B2에 넣고 아래로 채우면 잘못 옮겨 적은 번호가 FALSE로 나옵니다. 숫자 한 자리를 잘못 쓴 경우는 항상 잡아내고, 이웃한 두 숫자를 바꿔 쓴 경우는 약 89%를 잡아냅니다(무작위 번호 2만 개로 계산). 다만 실제로 등록된 사업자인지, 휴·폐업했는지는 알 수 없습니다.</p>
+
+<h2>복사해서 쓰는 수식</h2>
+<p>A2에 번호가 있을 때 B2에 붙여 넣습니다.</p>
+<pre><code>=LET(s,REGEXREPLACE(A2&amp;&quot;&quot;,&quot;[^0-9]&quot;,&quot;&quot;),IF(LEN(s)&lt;&gt;10,FALSE,LET(d,ARRAYFORMULA(VALUE(MID(s,SEQUENCE(1,10),1))),MOD(10-MOD(SUMPRODUCT(d,{1,3,7,1,3,7,1,3,5,0})+INT(INDEX(d,1,9)*5/10),10),10)=INDEX(d,1,10))))</code></pre>
+<p>빈칸은 비워 두고 싶으면 이렇게 감쌉니다.</p>
+<pre><code>=IF(A2=&quot;&quot;,&quot;&quot;,LET(s,REGEXREPLACE(A2&amp;&quot;&quot;,&quot;[^0-9]&quot;,&quot;&quot;),IF(LEN(s)&lt;&gt;10,FALSE,LET(d,ARRAYFORMULA(VALUE(MID(s,SEQUENCE(1,10),1))),MOD(10-MOD(SUMPRODUCT(d,{1,3,7,1,3,7,1,3,5,0})+INT(INDEX(d,1,9)*5/10),10),10)=INDEX(d,1,10)))))</code></pre>
+<table><tr><th>A열 입력</th><th>결과</th><th>설명</th></tr>
+<tr><td>124-81-00998</td><td>TRUE</td><td>하이픈이 있어도 됩니다</td></tr>
+<tr><td>124-81-00999</td><td>FALSE</td><td>마지막 숫자가 틀림</td></tr>
+<tr><td>1248100998</td><td>TRUE</td><td>숫자로 입력돼 있어도 됩니다</td></tr>
+<tr><td>123-45-6789</td><td>FALSE</td><td>9자리라 10자리가 아님</td></tr></table>
+<p>틀린 번호만 보려면 <b>데이터 → 필터 만들기</b>를 켜고 B열에서 FALSE만 고릅니다.</p>
+
+<h2>검증 숫자 계산 원리</h2>
+<ol><li>앞 9자리에 차례로 <b>1, 3, 7, 1, 3, 7, 1, 3, 5</b>를 곱해 더합니다.</li>
+<li>9번째 숫자 × 5의 십의 자리(9번째×5÷10의 몫)를 한 번 더 더합니다.</li>
+<li>10에서 합의 일의 자리를 뺍니다(10이 되면 0). 이 값이 10번째 숫자와 같으면 맞는 번호입니다.</li></ol>
+<p>예: 124-81-00998</p>
+<table><tr><td>1×1=1</td><td>2×3=6</td><td>4×7=28</td><td>8×1=8</td><td>1×3=3</td><td>0×7=0</td><td>0×1=0</td><td>9×3=27</td><td>9×5=45</td></tr></table>
+<p>곱의 합 118 + (9×5÷10의 몫) 4 = 122 → 10 − 2 = <b>8</b> = 마지막 숫자 8. 맞는 번호입니다.</p>
+<p>번호는 3-2-5 자리로 나뉩니다. 앞 3자리는 처음 등록한 세무서, 가운데 2자리는 개인·법인 같은 사업자 구분, 뒤 5자리는 일련번호 4자리와 검증 숫자 1자리입니다. 13자리 법인등록번호는 다른 번호이고 검증 방식도 다릅니다.</p>
+
+<h2>부가기능으로 더 짧게</h2>
+<p class="note">부가기능은 Google Workspace Marketplace 심사 중입니다. 공개되면 <a href="./">소개 쪽</a>에 설치 링크를 올립니다. 그전에는 이 글의 다른 방법을 쓰면 됩니다.</p>
+<p><code>=사업자번호검사(A2)</code> 또는 <code>=BIZNO_CHECK(A2)</code>. <code>=BIZNO_CHECK(A2:A500)</code>처럼 범위를 넣으면 한 번에 검사합니다. 계산은 구글 안에서 끝나고 번호를 밖으로 보내지 않습니다.</p>
+
+<h2>실제 상태는 따로 확인</h2>
+<p>검증 숫자가 맞아도 발급된 적 없는 번호일 수 있고, 휴업·폐업 여부도 알 수 없습니다. 세금계산서를 끊거나 거래를 시작하기 전에는 국세청 <a href="https://www.hometax.go.kr/">홈택스</a>의 사업자 상태 조회로 확인하세요. 번호가 많으면 공공데이터포털의 국세청 사업자등록 상태조회 API를 쓸 수 있습니다.</p>
+<h2>함께 보면 좋은 글</h2>
+<ul><li><a href="korean-amount.html">구글 시트에서 숫자를 한글 금액으로 바꾸기(NUMBERSTRING 대신)</a></li><li><a href="korean-workdays.html">구글 시트에서 한국 공휴일을 뺀 영업일 계산하기(2027 공휴일 목록)</a></li><li><a href="guide.html">한국 실무 함수 함수 전체 사용법</a></li></ul>
+<p>거래처·재고를 시트로 관리한다면 <a href="https://kyoobaeklee.github.io/free-templates/guide/inventory-excel.html">재고관리 엑셀(무료)</a>도 참고하세요.</p>
+<footer>한국 실무 함수 · 개발자 KYOOBAEK LEE · <a href="mailto:kyoobaek.lee@gmail.com">kyoobaek.lee@gmail.com</a></footer>
+</body></html>

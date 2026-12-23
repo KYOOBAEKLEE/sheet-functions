@@ -8,6 +8,8 @@ h1{font-size:26px;margin:8px 0} h2{font-size:19px;margin-top:32px} nav{font-size
 code{background:#f1f3f4;padding:1px 5px;border-radius:4px} table{border-collapse:collapse;width:100%;font-size:14px}
 td,th{border:1px solid #dadce0;padding:6px 8px;text-align:left;vertical-align:top} th{background:#f8f9fa}
 footer{margin-top:48px;font-size:13px;color:#5f6368} a{color:#1a73e8}
+.meta{font-size:13px;color:#5f6368} .note{background:#fef7e0;padding:8px 12px;border-radius:6px;font-size:14px}
+pre{background:#f1f3f4;padding:12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.5} pre code{background:none;padding:0}
 </style></head><body>
 <nav><a href="./">소개</a> · <a href="guide.html">사용법</a> · <a href="support.html">문의</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></nav>
 <h1>한국 실무 함수</h1>
@@ -31,11 +33,13 @@ footer{margin-top:48px;font-size:13px;color:#5f6368} a{color:#1a73e8}
 <tr><td><code>=KR_ISWORKDAY(날짜)</code></td><td><code>=영업일인가</code></td><td>TRUE / FALSE</td><td>주말·공휴일이 아니면 TRUE</td></tr>
 <tr><td><code>=KR_NETWORKDAYS(시작,끝)</code></td><td><code>=영업일수</code></td><td>246</td><td>두 날짜 사이 영업일 수(양 끝 포함)</td></tr>
 <tr><td><code>=KR_WORKDAY(시작,일수)</code></td><td><code>=영업일뒤</code></td><td>2027-02-12</td><td>영업일 N일 뒤 날짜(지급일·납기)</td></tr>
-<tr><td><code>=KR_HOLIDAYS(연도)</code></td><td><code>=공휴일목록</code></td><td>날짜·이름 표</td><td>그 해 공휴일 표, NETWORKDAYS 휴일 범위로도 사용</td></tr>
+<tr><td><code>=KR_HOLIDAYS(연도)</code></td><td><code>=공휴일목록</code></td><td>날짜·이름 표</td><td>그 해 공휴일 표(2열). NETWORKDAYS 휴일 범위엔 CHOOSECOLS(…,1)로 날짜 열만</td></tr>
 <tr><td><code>=BIZNO_CHECK(번호)</code></td><td><code>=사업자번호검사</code></td><td>TRUE / FALSE</td><td>사업자등록번호 검증 숫자 확인</td></tr>
 <tr><td><code>=CHOSUNG(글자)</code></td><td><code>=초성</code></td><td>ㅎㄱㄷ</td><td>한글 초성만 뽑기</td></tr>
 </table>
 <p><a href="guide.html">사용법 자세히 보기</a></p>
+<h2>사용법 글</h2>
+<ul><li><a href="korean-amount.html">구글 시트에서 숫자를 한글 금액으로 바꾸기(NUMBERSTRING 대신)</a></li><li><a href="korean-workdays.html">구글 시트에서 한국 공휴일을 뺀 영업일 계산하기(2027 공휴일 목록)</a></li><li><a href="bizno-check.html">구글 시트에서 사업자등록번호가 맞는지 검사하기(복사용 수식)</a></li></ul>
 <h2>설치</h2>
 <p>Google Workspace Marketplace 등록 심사 중입니다. 공개되면 이 자리에 설치 링크를 올립니다.</p>
 <p>가계부·달력 서식이 필요하면 <a href="https://kyoobaeklee.github.io/free-templates/">무료 서식 모음</a>도 함께 써 보세요.</p>

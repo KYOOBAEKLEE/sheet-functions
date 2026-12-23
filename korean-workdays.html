@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구글 시트 영업일 계산 — 한국 공휴일 빼는 NETWORKDAYS·WORKDAY (2027 공휴일 목록)</title><meta name="description" content="구글 시트 NETWORKDAYS·WORKDAY에 2026·2027 한국 공휴일(대체공휴일·노동절·제헌절 포함)을 넣어 영업일 수와 N영업일 뒤 날짜를 계산하는 법. 복사용 공휴일 목록, 2027년 월별 영업일 수.">
+<style>
+body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.7;color:#202124}
+h1{font-size:26px;margin:8px 0} h2{font-size:19px;margin-top:32px} nav{font-size:14px;margin-bottom:16px}
+code{background:#f1f3f4;padding:1px 5px;border-radius:4px} table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #dadce0;padding:6px 8px;text-align:left;vertical-align:top} th{background:#f8f9fa}
+footer{margin-top:48px;font-size:13px;color:#5f6368} a{color:#1a73e8}
+.meta{font-size:13px;color:#5f6368} .note{background:#fef7e0;padding:8px 12px;border-radius:6px;font-size:14px}
+pre{background:#f1f3f4;padding:12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.5} pre code{background:none;padding:0}
+</style></head><body>
+<nav><a href="./">소개</a> · <a href="guide.html">사용법</a> · <a href="support.html">문의</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></nav>
+<h1>구글 시트에서 한국 공휴일을 뺀 영업일 계산하기</h1>
+<p class="meta">2026-12-24 작성 · 수식은 구글 시트에서 직접 확인</p>
+<p><b>요약:</b> 구글 시트의 <code>NETWORKDAYS</code>·<code>WORKDAY</code>는 토·일만 뺍니다. 설·추석·대체공휴일까지 빼려면 세 번째 칸에 공휴일 날짜 목록을 넣어야 합니다. 아래 목록을 '공휴일' 탭 A열에 붙여 넣고 <code>=NETWORKDAYS(A2,B2,공휴일!A:A)</code>를 쓰면 됩니다. 2027년 영업일은 <b>246일</b>, 2026년은 245일입니다.</p>
+
+<h2>2027년 월별 영업일 수</h2>
+<table><tr><th>월</th><th>평일(월~금)</th><th>평일에 낀 공휴일</th><th>영업일</th></tr>
+<tr><td>1월</td><td>21</td><td>1 (1일)</td><td><b>20</b></td></tr><tr><td>2월</td><td>20</td><td>2 (8일, 9일)</td><td><b>18</b></td></tr><tr><td>3월</td><td>23</td><td>1 (1일)</td><td><b>22</b></td></tr><tr><td>4월</td><td>22</td><td>0</td><td><b>22</b></td></tr><tr><td>5월</td><td>21</td><td>3 (3일, 5일, 13일)</td><td><b>18</b></td></tr><tr><td>6월</td><td>22</td><td>0</td><td><b>22</b></td></tr><tr><td>7월</td><td>22</td><td>1 (19일)</td><td><b>21</b></td></tr><tr><td>8월</td><td>22</td><td>1 (16일)</td><td><b>21</b></td></tr><tr><td>9월</td><td>22</td><td>3 (14일, 15일, 16일)</td><td><b>19</b></td></tr><tr><td>10월</td><td>21</td><td>2 (4일, 11일)</td><td><b>19</b></td></tr><tr><td>11월</td><td>22</td><td>0</td><td><b>22</b></td></tr><tr><td>12월</td><td>23</td><td>1 (27일)</td><td><b>22</b></td></tr>
+<tr><td>합계</td><td></td><td></td><td><b>246</b></td></tr></table>
+
+<h2>방법 1. 함수만으로: 공휴일 목록 붙여 넣기</h2>
+<ol><li>시트 아래 <b>+</b>로 새 탭을 만들고 이름을 <code>공휴일</code>로 바꿉니다.</li>
+<li>그 탭의 <b>A1 칸</b>에 아래 날짜 목록을 붙여 넣습니다. 날짜로 자동 인식됩니다.</li>
+<li>계산할 탭에서 아래 수식을 씁니다.</li></ol>
+<p><b>주의:</b> 공휴일 열(A열)에는 날짜만 둡니다. 같은 열에 '공휴일' 같은 제목이나 이름 글자가 하나라도 있으면 <code>#VALUE!</code> 오류가 납니다(구글 시트에서 확인). 공휴일 이름을 적고 싶으면 B열에 적습니다.</p>
+<p>2026·2027년 공휴일(46개, 복사용):</p>
+<pre><code>2026-01-01
+2026-02-16
+2026-02-17
+2026-02-18
+2026-03-01
+2026-03-02
+2026-05-01
+2026-05-05
+2026-05-24
+2026-05-25
+2026-06-03
+2026-06-06
+2026-07-17
+2026-08-15
+2026-08-17
+2026-09-24
+2026-09-25
+2026-09-26
+2026-10-03
+2026-10-05
+2026-10-09
+2026-12-25
+2027-01-01
+2027-02-06
+2027-02-07
+2027-02-08
+2027-02-09
+2027-03-01
+2027-05-01
+2027-05-03
+2027-05-05
+2027-05-13
+2027-06-06
+2027-07-17
+2027-07-19
+2027-08-15
+2027-08-16
+2027-09-14
+2027-09-15
+2027-09-16
+2027-10-03
+2027-10-04
+2027-10-09
+2027-10-11
+2027-12-25
+2027-12-27</code></pre>
+<table><tr><th>수식</th><th>결과</th></tr>
+<tr><td><code>=NETWORKDAYS(A2,B2,공휴일!A:A)</code></td><td>A2~B2 사이 영업일 수(양 끝 포함)</td></tr>
+<tr><td><code>=WORKDAY(A2,3,공휴일!A:A)</code></td><td>A2에서 3영업일 뒤 날짜(결과 칸 서식은 날짜)</td></tr>
+<tr><td><code>=WORKDAY(A2,-1,공휴일!A:A)</code></td><td>A2 바로 전 영업일</td></tr>
+<tr><td><code>=NETWORKDAYS.INTL(A2,B2,11,공휴일!A:A)</code></td><td>일요일만 쉬는 곳(토요일 근무)의 근무일 수</td></tr>
+<tr><td><code>=COUNTIF(공휴일!A:A,A2)&gt;0</code></td><td>A2가 공휴일이면 TRUE</td></tr>
+</table>
+<p>예: 2027-02-01~2027-02-28은 <b>18</b>영업일(평일 20일 중 설 연휴 8·9일 제외), <code>=WORKDAY(DATE(2027,2,5),3,공휴일!A:A)</code>는 <b>2027-02-12</b>입니다. 회사 창립기념일처럼 따로 쉬는 날은 A열 아래에 날짜를 더 적으면 함께 빠집니다.</p>
+
+<h2>2027년 공휴일 목록</h2>
+<table><tr><th>날짜</th><th>요일</th><th>이름</th></tr>
+<tr><td>2027-01-01</td><td>금</td><td>신정</td></tr>
+<tr><td>2027-02-06</td><td>토</td><td>설날 연휴</td></tr>
+<tr><td>2027-02-07</td><td>일</td><td>설날</td></tr>
+<tr><td>2027-02-08</td><td>월</td><td>설날 연휴</td></tr>
+<tr><td>2027-02-09</td><td>화</td><td>대체공휴일(설날)</td></tr>
+<tr><td>2027-03-01</td><td>월</td><td>3·1절</td></tr>
+<tr><td>2027-05-01</td><td>토</td><td>노동절</td></tr>
+<tr><td>2027-05-03</td><td>월</td><td>대체공휴일(노동절)</td></tr>
+<tr><td>2027-05-05</td><td>수</td><td>어린이날</td></tr>
+<tr><td>2027-05-13</td><td>목</td><td>부처님오신날</td></tr>
+<tr><td>2027-06-06</td><td>일</td><td>현충일</td></tr>
+<tr><td>2027-07-17</td><td>토</td><td>제헌절</td></tr>
+<tr><td>2027-07-19</td><td>월</td><td>대체공휴일(제헌절)</td></tr>
+<tr><td>2027-08-15</td><td>일</td><td>광복절</td></tr>
+<tr><td>2027-08-16</td><td>월</td><td>대체공휴일(광복절)</td></tr>
+<tr><td>2027-09-14</td><td>화</td><td>추석 연휴</td></tr>
+<tr><td>2027-09-15</td><td>수</td><td>추석</td></tr>
+<tr><td>2027-09-16</td><td>목</td><td>추석 연휴</td></tr>
+<tr><td>2027-10-03</td><td>일</td><td>개천절</td></tr>
+<tr><td>2027-10-04</td><td>월</td><td>대체공휴일(개천절)</td></tr>
+<tr><td>2027-10-09</td><td>토</td><td>한글날</td></tr>
+<tr><td>2027-10-11</td><td>월</td><td>대체공휴일(한글날)</td></tr>
+<tr><td>2027-12-25</td><td>토</td><td>기독탄신일</td></tr>
+<tr><td>2027-12-27</td><td>월</td><td>대체공휴일(기독탄신일)</td></tr>
+</table>
+<p>관공서의 공휴일에 관한 규정(2026-04-30 개정: 노동절·제헌절 공휴일)과 우주항공청 월력요항 기준입니다. 2027년은 대체공휴일이 7일(설날·노동절·제헌절·광복절·개천절·한글날·기독탄신일)이라 영업일 계산에서 빠뜨리기 쉽습니다. 임시공휴일이 새로 지정되면 목록에 한 줄 더하면 됩니다.</p>
+
+<h2>방법 2. 부가기능: 목록 없이 바로</h2>
+<p class="note">부가기능은 Google Workspace Marketplace 심사 중입니다. 공개되면 <a href="./">소개 쪽</a>에 설치 링크를 올립니다. 그전에는 이 글의 다른 방법을 쓰면 됩니다.</p>
+<table><tr><th>수식</th><th>결과</th></tr>
+<tr><td><code>=영업일수(A2,B2)</code> · <code>=KR_NETWORKDAYS(A2,B2)</code></td><td>영업일 수</td></tr>
+<tr><td><code>=영업일뒤(A2,3)</code> · <code>=KR_WORKDAY(A2,3)</code></td><td>3영업일 뒤 날짜</td></tr>
+<tr><td><code>=공휴일(A2)</code> · <code>=KR_HOLIDAY(A2)</code></td><td>"대체공휴일(설날)"처럼 이름, 평일이면 빈칸</td></tr>
+<tr><td><code>=영업일인가(A2)</code> · <code>=KR_ISWORKDAY(A2)</code></td><td>TRUE / FALSE</td></tr>
+<tr><td><code>=공휴일목록(2027)</code> · <code>=KR_HOLIDAYS(2027)</code></td><td>그 해 공휴일 표(날짜·이름)</td></tr>
+</table>
+<p>기본 NETWORKDAYS에 공휴일 표를 넘길 때는 날짜 열만 고릅니다: <code>=NETWORKDAYS(A2,B2,CHOOSECOLS(KR_HOLIDAYS(2027),1))</code>. 지원 연도는 2025~2027년이고, 범위 밖 날짜는 틀린 값 대신 오류로 알려 줍니다.</p>
+
+<h2>실무에서 자주 쓰는 수식</h2>
+<table><tr><th>수식</th><th>쓰임</th></tr>
+<tr><td><code>=WORKDAY(A2,30,공휴일!A:A)</code></td><td>계약일 A2로부터 30영업일 뒤 납기</td></tr>
+<tr><td><code>=WORKDAY(EOMONTH(A2,0)+1,-1,공휴일!A:A)</code></td><td>그달 말일이 휴일이면 그 전 영업일(월말 지급일)</td></tr>
+<tr><td><code>=NETWORKDAYS(TODAY(),EOMONTH(TODAY(),0),공휴일!A:A)</code></td><td>이번 달 남은 영업일(오늘 포함)</td></tr>
+</table>
+
+<h2>자주 묻는 질문</h2>
+<p><b>결과가 46430 같은 숫자로 나와요.</b> WORKDAY 결과 칸을 고르고 서식 → 숫자 → 날짜로 바꿉니다.</p>
+<p><b>시작일도 세나요?</b> NETWORKDAYS는 시작일과 종료일이 영업일이면 둘 다 셉니다. '다음 날부터' 세려면 시작일에 1을 더합니다.</p>
+<p><b>토요일 공휴일은요?</b> 토·일은 원래 빠지므로 목록에 있어도 결과가 같습니다. 대체공휴일이 생기면 그 월요일이 목록에 들어 있습니다.</p>
+<h2>함께 보면 좋은 글</h2>
+<ul><li><a href="korean-amount.html">구글 시트에서 숫자를 한글 금액으로 바꾸기(NUMBERSTRING 대신)</a></li><li><a href="bizno-check.html">구글 시트에서 사업자등록번호가 맞는지 검사하기(복사용 수식)</a></li><li><a href="guide.html">한국 실무 함수 함수 전체 사용법</a></li></ul>
+<p>시트 없이 바로 계산하려면 <a href="https://kyoobaeklee.github.io/date-calc/">날짜 계산기(영업일·D-day)</a>를, 2027 달력이 필요하면 <a href="https://kyoobaeklee.github.io/free-templates/guide/calendar-2027-excel.html">2027 달력 엑셀(무료)</a>과 <a href="https://kyoobaeklee.github.io/free-templates/guide/annual-leave-2027.html">2027 연차 관리표</a>를 쓰세요.</p>
+<footer>한국 실무 함수 · 개발자 KYOOBAEK LEE · <a href="mailto:kyoobaek.lee@gmail.com">kyoobaek.lee@gmail.com</a></footer>
+</body></html>

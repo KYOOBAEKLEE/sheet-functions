@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구글 시트 한글 금액 변환 — NUMBERSTRING 대신 '일금 ~원정' 넣는 법</title><meta name="description" content="구글 시트에는 엑셀 NUMBERSTRING 함수가 없습니다. 견적서·영수증에 '일금 일백이십삼만사천오백원정'을 넣는 두 가지 방법(부가기능, 붙여 넣는 Apps Script 코드)과 한자 갖은자 표기.">
+<style>
+body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.7;color:#202124}
+h1{font-size:26px;margin:8px 0} h2{font-size:19px;margin-top:32px} nav{font-size:14px;margin-bottom:16px}
+code{background:#f1f3f4;padding:1px 5px;border-radius:4px} table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #dadce0;padding:6px 8px;text-align:left;vertical-align:top} th{background:#f8f9fa}
+footer{margin-top:48px;font-size:13px;color:#5f6368} a{color:#1a73e8}
+.meta{font-size:13px;color:#5f6368} .note{background:#fef7e0;padding:8px 12px;border-radius:6px;font-size:14px}
+pre{background:#f1f3f4;padding:12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.5} pre code{background:none;padding:0}
+</style></head><body>
+<nav><a href="./">소개</a> · <a href="guide.html">사용법</a> · <a href="support.html">문의</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></nav>
+<h1>구글 시트에서 숫자를 한글 금액으로 바꾸기</h1>
+<p class="meta">2026-12-24 작성 · 수식은 구글 시트에서 직접 확인</p>
+<p><b>요약:</b> 구글 시트에는 엑셀의 <code>NUMBERSTRING</code> 함수가 없습니다. <code>=NUMBERSTRING(1234500,1)</code>을 넣으면 <code>#NAME?</code> 오류가 나고, 엑셀 숫자 서식 코드 <code>[DBNum1]</code>을 TEXT 함수에 넣어도 빈칸이 나옵니다. 대신 ① 부가기능 '한국 실무 함수'의 <code>=한글금액()</code>을 쓰거나 ② 아래 코드를 Apps Script에 붙여 넣으면 엑셀과 같은 표기를 얻습니다.</p>
+<h2>결과 미리 보기</h2>
+<table><tr><th>금액</th><th>기본</th><th>"일금"</th><th>"한자"(갖은자)</th><th>"읽기"</th></tr>
+<tr><td>1,234,500</td><td>일백이십삼만사천오백</td><td>일금 일백이십삼만사천오백원정</td><td>壹百貳拾參萬肆阡伍百</td><td>백이십삼만 사천오백</td></tr>
+<tr><td>3,300,000</td><td>삼백삼십만</td><td>일금 삼백삼십만원정</td><td>參百參拾萬</td><td>삼백삼십만</td></tr>
+<tr><td>15,000</td><td>일만오천</td><td>일금 일만오천원정</td><td>壹萬伍阡</td><td>만 오천</td></tr>
+<tr><td>110,000</td><td>일십일만</td><td>일금 일십일만원정</td><td>壹拾壹萬</td><td>십일만</td></tr>
+<tr><td>250,000,000</td><td>이억오천만</td><td>일금 이억오천만원정</td><td>貳億伍阡萬</td><td>이억 오천만</td></tr>
+</table>
+<p>기본 형식은 엑셀 <code>NUMBERSTRING(금액,1)</code>, "한자"는 <code>NUMBERSTRING(금액,2)</code>와 같은 표기입니다. 기본 형식은 '일십일만'처럼 숫자 1도 빠짐없이 '일'로 씁니다. 말할 때처럼 '십일만'으로 쓰려면 "읽기" 형식을 고릅니다.</p>
+
+<h2>방법 1. 부가기능: 설치 한 번으로 모든 파일에서</h2>
+<p class="note">부가기능은 Google Workspace Marketplace 심사 중입니다. 공개되면 <a href="./">소개 쪽</a>에 설치 링크를 올립니다. 그전에는 이 글의 다른 방법을 쓰면 됩니다.</p>
+<ul><li><code>=한글금액(D10)</code> 또는 <code>=KOR_AMOUNT(D10)</code>: 일백이십삼만사천오백</li>
+<li><code>=한글금액(D10,"일금")</code>: 일금 일백이십삼만사천오백원정</li>
+<li><code>=한글금액(D10,"한자")</code>, <code>=한글금액(D10,"읽기")</code>: 갖은자, 읽는 대로</li>
+<li><code>=원단위(D10)</code>: 1억 2,345만 6,789원처럼 억·만 단위로 끊어 쓰기</li>
+<li><code>=한글금액(D2:D100)</code>처럼 범위를 넣으면 한 번에 계산합니다.</li></ul>
+<p>계산은 구글 안에서 끝나고 시트 내용을 밖으로 보내지 않습니다. 권한은 '지금 열린 시트' 하나만 씁니다.</p>
+
+<h2>방법 2. 지금 바로: Apps Script에 코드 붙여 넣기</h2>
+<ol><li>구글 시트에서 <b>확장 프로그램 → Apps Script</b>를 엽니다.</li>
+<li>편집기에 <code>function myFunction() {}</code>만 있으면 지우고 아래 코드를 붙여 넣습니다. 이미 다른 코드가 있으면 맨 아래에 이어 붙입니다.</li>
+<li>저장(Ctrl+S, 맥은 ⌘+S)하고 시트로 돌아옵니다.</li>
+<li>셀에 <code>=한글금액(A2)</code> 또는 <code>=한글금액(A2,"일금")</code>을 입력합니다.</li></ol>
+<pre><code>/**
+ * 숫자를 한글 금액으로 바꿉니다. 예: =한글금액(A2) → 일백이십삼만사천오백, =한글금액(A2,&quot;일금&quot;) → 일금 …원정
+ * @param {number} amount 금액(칸이나 범위)
+ * @param {string} style 생략 또는 &quot;일금&quot;
+ * @return 한글 금액
+ * @customfunction
+ */
+function 한글금액(amount, style) {
+  if (Array.isArray(amount)) return amount.map(function (row) { return row.map(function (v) { return 한글금액(v, style); }); });
+  if (amount === &#x27;&#x27; || amount === null) return &#x27;&#x27;;
+  var n = Math.round(Number(String(amount).replace(/[,\s원₩]/g, &#x27;&#x27;)));
+  if (!isFinite(n)) throw new Error(&#x27;숫자가 아닙니다: &#x27; + amount);
+  var digit = [&#x27;&#x27;, &#x27;일&#x27;, &#x27;이&#x27;, &#x27;삼&#x27;, &#x27;사&#x27;, &#x27;오&#x27;, &#x27;육&#x27;, &#x27;칠&#x27;, &#x27;팔&#x27;, &#x27;구&#x27;], small = [&#x27;&#x27;, &#x27;십&#x27;, &#x27;백&#x27;, &#x27;천&#x27;], big = [&#x27;&#x27;, &#x27;만&#x27;, &#x27;억&#x27;, &#x27;조&#x27;];
+  var s = String(Math.abs(n)), out = &#x27;&#x27;;
+  for (var g = 0; s.length; g++) {
+    var four = s.slice(-4), part = &#x27;&#x27;;
+    s = s.slice(0, -4);
+    for (var i = 0; i &lt; four.length; i++) {
+      var d = +four[four.length - 1 - i];
+      if (d) part = digit[d] + small[i] + part;
+    }
+    if (part) out = part + big[g] + out;
+  }
+  out = (n &lt; 0 ? &#x27;마이너스 &#x27; : &#x27;&#x27;) + (out || &#x27;영&#x27;);
+  return style === &#x27;일금&#x27; ? &#x27;일금 &#x27; + out + &#x27;원정&#x27; : out;
+}
+</code></pre>
+<ul><li>계산만 하는 함수라 권한 승인 창이 뜨지 않습니다.</li>
+<li>이 코드는 붙여 넣은 파일에서만 동작합니다. 다른 파일에서도 쓰려면 그 파일에 다시 붙여 넣습니다.</li>
+<li>기본·"일금" 두 형식만 들어 있습니다(한자·읽기 형식은 부가기능). 숫자 2,000여 개로 부가기능과 결과가 같은지 대조했습니다.</li></ul>
+
+<h2>견적서·영수증에 넣는 예</h2>
+<p>D10 칸에 합계(<code>=SUM(D2:D9)</code>)가 있다면 합계금액 칸에 이렇게 씁니다.</p>
+<pre><code>=한글금액(D10,&quot;일금&quot;)&amp;&quot; (₩&quot;&amp;TEXT(D10,&quot;#,##0&quot;)&amp;&quot;)&quot;</code></pre>
+<p>결과: <b>일금 삼백삼십만원정 (₩3,300,000)</b>. 품목 금액을 고치면 한글 금액도 바로 다시 계산됩니다.</p>
+
+<h2>표기 규칙</h2>
+<ul><li><b>일금 ~원정</b>: 금액 앞뒤를 막아 다른 글자를 끼워 넣지 못하게 쓰는 관례입니다.</li>
+<li><b>갖은자(壹·貳·參)</b>: 획을 더해 숫자를 고치기 어렵게 만든 한자입니다. 계약서·차용증에 씁니다.</li>
+<li>소수점은 반올림하고, 음수는 '마이너스'를 붙입니다. "1,234,500원"처럼 쉼표·원이 붙은 글자도 읽습니다.</li></ul>
+
+<h2>자주 묻는 질문</h2>
+<p><b>엑셀 파일을 구글 시트로 열었더니 한글 금액 칸이 #NAME?이에요.</b> 구글 시트에 NUMBERSTRING이 없어서입니다. 그 칸을 <code>=한글금액(금액칸)</code>으로 바꿔 넣으면 됩니다.</p>
+<p><b>조 단위도 되나요?</b> 됩니다. 9천조(약 9,007조)까지 정확히 계산합니다.</p>
+<h2>함께 보면 좋은 글</h2>
+<ul><li><a href="korean-workdays.html">구글 시트에서 한국 공휴일을 뺀 영업일 계산하기(2027 공휴일 목록)</a></li><li><a href="bizno-check.html">구글 시트에서 사업자등록번호가 맞는지 검사하기(복사용 수식)</a></li><li><a href="guide.html">한국 실무 함수 함수 전체 사용법</a></li></ul>
+<p>견적·마진 계산 서식이 필요하면 <a href="https://kyoobaeklee.github.io/free-templates/guide/margin-profit-excel.html">마진·이익 계산 엑셀(무료)</a>, 구글 시트 가계부는 <a href="https://kyoobaeklee.github.io/free-templates/guide/google-sheets-budget.html">구글 시트 가계부 사용법</a>을 참고하세요.</p>
+<footer>한국 실무 함수 · 개발자 KYOOBAEK LEE · <a href="mailto:kyoobaek.lee@gmail.com">kyoobaek.lee@gmail.com</a></footer>
+</body></html>
