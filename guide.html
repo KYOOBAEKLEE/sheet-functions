@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사용법 — 한국 실무 함수</title><meta name="description" content="한국 실무 함수 함수별 사용법과 예시.">
+<style>
+body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.7;color:#202124}
+h1{font-size:26px;margin:8px 0} h2{font-size:19px;margin-top:32px} nav{font-size:14px;margin-bottom:16px}
+code{background:#f1f3f4;padding:1px 5px;border-radius:4px} table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #dadce0;padding:6px 8px;text-align:left;vertical-align:top} th{background:#f8f9fa}
+footer{margin-top:48px;font-size:13px;color:#5f6368} a{color:#1a73e8}
+</style></head><body>
+<nav><a href="./">소개</a> · <a href="guide.html">사용법</a> · <a href="support.html">문의</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></nav>
+<h1>사용법</h1>
+<h2>시작하기</h2>
+<ol><li>구글 시트에서 <b>확장 프로그램 → 부가기능 → 부가기능 설치하기</b>에서 '한국 실무 함수'을 설치합니다.</li>
+<li>셀에 <code>=KOR_AMOUNT(</code>처럼 함수를 입력합니다. 함수 이름을 치면 설명이 함께 뜹니다.</li>
+<li><b>확장 프로그램 → 한국 실무 함수 → 예시 시트 넣기</b>를 누르면 새 탭에 모든 함수 예시가 만들어집니다(기존 탭은 건드리지 않음).</li></ol>
+<p>칸 대신 범위(예: <code>=KOR_AMOUNT(A2:A100)</code>)를 넣으면 한 번에 계산됩니다.</p>
+<h2>함수</h2>
+<table><tr><th>함수</th><th>한글 이름</th><th>결과 예</th><th>쓰임</th></tr>
+<tr><td><code>=KOR_AMOUNT(금액)</code></td><td><code>=한글금액</code></td><td>일백이십삼만사천오백</td><td>엑셀 NUMBERSTRING과 같은 한글 금액</td></tr>
+<tr><td><code>=KOR_AMOUNT(금액,"일금")</code></td><td><code>=한글금액</code></td><td>일금 일백이십삼만사천오백원정</td><td>견적서·영수증·계약서용</td></tr>
+<tr><td><code>=KOR_AMOUNT(금액,"한자")</code></td><td><code>=한글금액</code></td><td>壹百貳拾參萬肆阡伍百</td><td>갖은자(위조 방지) 표기</td></tr>
+<tr><td><code>=KOR_AMOUNT(금액,"읽기")</code></td><td><code>=한글금액</code></td><td>백이십삼만 사천오백</td><td>읽는 대로</td></tr>
+<tr><td><code>=KOR_WON(금액)</code></td><td><code>=원단위</code></td><td>1억 2,345만 6,789원</td><td>억·만 단위로 끊어 쓰기</td></tr>
+<tr><td><code>=KR_HOLIDAY(날짜)</code></td><td><code>=공휴일</code></td><td>대체공휴일(설날)</td><td>한국 공휴일 이름, 평일이면 빈칸</td></tr>
+<tr><td><code>=KR_ISWORKDAY(날짜)</code></td><td><code>=영업일인가</code></td><td>TRUE / FALSE</td><td>주말·공휴일이 아니면 TRUE</td></tr>
+<tr><td><code>=KR_NETWORKDAYS(시작,끝)</code></td><td><code>=영업일수</code></td><td>246</td><td>두 날짜 사이 영업일 수(양 끝 포함)</td></tr>
+<tr><td><code>=KR_WORKDAY(시작,일수)</code></td><td><code>=영업일뒤</code></td><td>2027-02-12</td><td>영업일 N일 뒤 날짜(지급일·납기)</td></tr>
+<tr><td><code>=KR_HOLIDAYS(연도)</code></td><td><code>=공휴일목록</code></td><td>날짜·이름 표</td><td>그 해 공휴일 표, NETWORKDAYS 휴일 범위로도 사용</td></tr>
+<tr><td><code>=BIZNO_CHECK(번호)</code></td><td><code>=사업자번호검사</code></td><td>TRUE / FALSE</td><td>사업자등록번호 검증 숫자 확인</td></tr>
+<tr><td><code>=CHOSUNG(글자)</code></td><td><code>=초성</code></td><td>ㅎㄱㄷ</td><td>한글 초성만 뽑기</td></tr>
+</table>
+<h2>한글 금액 형식</h2>
+<ul><li>생략: 엑셀 <code>NUMBERSTRING(금액,1)</code>과 같은 표기(일백이십삼만…)</li>
+<li><code>"일금"</code>: 앞에 '일금', 뒤에 '원정'</li>
+<li><code>"한자"</code>: 엑셀 <code>NUMBERSTRING(금액,2)</code>와 같은 갖은자</li>
+<li><code>"읽기"</code>: 말하는 대로(백만, 만 천)</li></ul>
+<p>소수점은 반올림합니다. "1,234,500원"처럼 쉼표·원이 붙은 글자도 읽습니다.</p>
+<h2>공휴일 데이터</h2>
+<p>관공서의 공휴일에 관한 규정(2026-04-30 개정, 노동절·제헌절 포함)과 우주항공청 월력요항 기준입니다. 지원 연도는 2025~2027년이고, 범위 밖 날짜는 틀린 값을 내는 대신 오류로 알려 줍니다. 임시공휴일이 새로 지정되면 업데이트합니다.</p>
+<h2>사업자등록번호 검증</h2>
+<p>국세청 계산식으로 마지막 검증 숫자만 확인합니다. 실제 등록·휴업·폐업 여부는 확인하지 않습니다(국세청 홈택스에서 조회).</p>
+<footer>한국 실무 함수 · 개발자 KYOOBAEK LEE · <a href="mailto:kyoobaek.lee@gmail.com">kyoobaek.lee@gmail.com</a></footer>
+</body></html>
