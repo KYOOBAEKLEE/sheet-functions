@@ -136,6 +136,48 @@ page("terms.html", f"이용약관 — {NAME}", f"{NAME} 이용약관.",
 <p>기능이나 약관이 바뀌면 이 페이지에 알립니다. 유료 기능을 추가하더라도 기존 무료 함수를 사전 안내 없이 유료로 바꾸지 않습니다.</p>
 <h2>6. 문의</h2>
 <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>""")
+# ---------- Pro 안내·활성화 코드 받기 (2026-12-24) ----------
+GUMROAD = "https://kyoobaek.gumroad.com/l/korean-sheet-pro"
+ACTIVATE = "https://kwf-pro.netlify.app/.netlify/functions/activate"
+page("pro.html", f"{NAME} Pro — 구글 시트 견적서·거래명세서·청구서 서식",
+     "구글 시트에 견적서·거래명세서·청구서를 메뉴 한 번으로 넣는 Pro 기능. 합계 한글 금액(일금 ~원정), 세액 자동, 영업일 기한 계산. 9,900원 한 번 결제.",
+     f"""<h1>{NAME} Pro</h1>
+<p><b>구글 시트에 견적서·거래명세서·청구서를 메뉴 한 번으로 넣습니다.</b> 품목·수량·단가만 채우면 공급가액·세액·합계와 '일금 ~원정' 한글 금액이 자동으로 채워집니다.</p>
+<p class="note">Pro 메뉴는 부가기능이 Google Workspace Marketplace에 공개된 뒤(2027년 1월 예정) 열립니다. 그 전에 구매하셨다면 공개될 때까지 기다리시거나 환불을 요청해 주세요.</p>
+<p><img src="pro-quote.png" alt="견적서 넣기로 만든 견적서 탭: 합계금액 일금 삼십삼만원정, 공급가액·세액·합계 자동 계산" style="max-width:100%;border:1px solid #dadce0"></p>
+<h2>들어 있는 것</h2>
+<table><tr><th>메뉴</th><th>만들어지는 탭</th></tr>
+<tr><td>견적서 넣기</td><td>견적일·유효기한(견적일부터 영업일 10일, 공휴일 제외)·수신·공급자 정보·품목 15줄</td></tr>
+<tr><td>거래명세서 넣기</td><td>거래일·공급받는 자·품목 15줄·인수자 서명란</td></tr>
+<tr><td>청구서 넣기</td><td>청구일·지급기한(영업일 7일)·입금 계좌·품목 15줄</td></tr></table>
+<ul><li>세액은 공급가액 × 부가세율(기본 10%, 면세면 0%로 바꾸기)에서 원 미만을 버립니다.</li>
+<li>공급자 사업자등록번호를 넣으면 옆 칸에 번호 형식이 맞는지 표시합니다.</li>
+<li>늘 새 탭에 만들고, 이미 있는 탭은 건드리지 않습니다.</li></ul>
+<h2>가격</h2>
+<p><b>9,900원 한 번 결제</b>로 그 구글 계정의 모든 시트에서 씁니다. 무료 함수(한글 금액·공휴일·영업일 등)는 계속 무료입니다.</p>
+<p><a href="{GUMROAD}" style="display:inline-block;background:#188038;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">Gumroad에서 구매하기</a></p>
+<h2>활성화 (구매 후 1분)</h2>
+<ol><li>Gumroad 영수증 메일에 있는 <b>라이선스 키</b>를 아래 칸에 붙여 넣고 '코드 받기'를 누릅니다.</li>
+<li>나온 <b>활성화 코드</b>(KWF1-로 시작)를 시트의 빈 칸 하나에 붙여 넣고 그 칸을 선택합니다.</li>
+<li><b>확장 프로그램 → {NAME} → Pro 활성화</b>를 누릅니다. 코드가 든 칸은 지워지고 Pro가 켜집니다.</li></ol>
+<p><input id="key" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" style="width:100%;max-width:420px;padding:8px;font-size:15px" autocomplete="off" aria-label="Gumroad 라이선스 키"> <button id="go" style="padding:8px 14px;font-size:15px">코드 받기</button></p>
+<p id="out" aria-live="polite"></p>
+<script>
+document.getElementById('go').onclick = async () => {{
+  const b = document.getElementById('go'), out = document.getElementById('out');
+  b.disabled = true; out.textContent = '확인 중…';
+  try {{
+    const r = await fetch('{ACTIVATE}', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify({{ key: document.getElementById('key').value }}) }});
+    const d = await r.json();
+    out.textContent = d.code ? '활성화 코드: ' : (d.error || '확인하지 못했습니다.');
+    if (d.code) {{ const c = document.createElement('code'); c.style.cssText = 'font-size:17px;user-select:all'; c.textContent = d.code; out.appendChild(c); }}
+  }} catch (e) {{ out.textContent = '서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'; }}
+  b.disabled = false;
+}};
+</script>
+<p class="meta">코드 받기는 입력한 라이선스 키만 Gumroad 구매 확인에 쓰고 저장하지 않습니다. 활성화 코드는 부가기능 안에서 계산으로만 확인하며, 시트 내용은 어디에도 보내지 않습니다. 한 구매로 코드는 10번까지 받을 수 있습니다(다른 구글 계정에도 사용 가능).</p>
+<h2>환불·문의</h2>
+<p>구매 후 7일 안에 <a href="mailto:{EMAIL}">{EMAIL}</a>로 요청하면 전액 환불합니다. 서식에 넣고 싶은 항목이 있으면 같은 메일로 알려 주세요.</p>""")
 # ---------- 사용법 글 3편 (2026-12-24, 수식은 실제 구글 시트에서 결과 확인) ----------
 WRITTEN = "2026-12-24"
 esc = html.escape
