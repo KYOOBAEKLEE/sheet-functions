@@ -370,3 +370,7 @@ page("bizno-check.html", "구글 시트 사업자등록번호 검증 수식(복�
 {related("bizno-check.html")}
 <p>거래처·재고를 시트로 관리한다면 <a href="https://kyoobaeklee.github.io/free-templates/guide/inventory-excel.html">재고관리 엑셀(무료)</a>도 참고하세요.</p>""")
 print("ok")
+
+# 사이트맵: 공개 쪽 전부(구글 확인 파일 제외) — 색인 발견용
+_urls = sorted(p.name for p in pathlib.Path(".").glob("*.html") if not p.name.startswith("google"))
+pathlib.Path("sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join("<url><loc>https://kyoobaeklee.github.io/sheet-functions/%s</loc></url>\n" % ("" if n == "index.html" else n) for n in _urls) + "</urlset>\n", encoding="utf-8")
